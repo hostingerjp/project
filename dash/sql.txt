@@ -1,0 +1,63 @@
+-- =====================================================================
+-- PASSO 1 & 2: CRIAÇÃO E SELEÇÃO DO BANCO DE DADOS
+-- =====================================================================
+CREATE DATABASE IF NOT EXISTS sistema_pix_db;
+USE sistema_pix_db;
+
+-- =====================================================================
+-- PASSO 3: TABELA DE USUÁRIOS (Para o Painel de Login)
+-- =====================================================================
+CREATE TABLE IF NOT EXISTS usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    login VARCHAR(100) NOT NULL UNIQUE,
+    senha VARCHAR(255) NOT NULL -- Armazenar com hash, NUNCA em texto puro!
+);
+
+-- =====================================================================
+-- PASSO 4: TABELA DE PIX GERADO (A chave para o registro único)
+-- =====================================================================
+CREATE TABLE IF NOT EXISTS pix_gerado (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    chave_pix VARCHAR(255) NOT NULL UNIQUE,
+    data_cadastro DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- =====================================================================
+-- PASSO 5: TABELA DE HISTÓRICO DE GERAÇÕES (Com Valor e RENAVAM)
+-- =====================================================================
+CREATE TABLE IF NOT EXISTS historico_geracoes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    chave_pix_usada VARCHAR(255) NOT NULL, -- A chave que estava ativa na hora da geração
+    data_geracao DATETIME DEFAULT CURRENT_TIMESTAMP,
+    ip_geracao VARCHAR(45),
+    valor_pix VARCHAR(100) NOT NULL, -- Campo adicionado para o registro de valor
+    renavam VARCHAR(100) NOT NULL    -- Campo adicionado para o registro RENAVAM
+);
+
+
+-- =====================================================================
+-- PASSO 6: CONFIGURAÇÃO INICIAL: INSERÇÃO DO ADMINISTRADOR
+-- =====================================================================
+-- *** INSTRUÇÃO IMPORTANTE ***
+-- Antes de executar o INSERT abaixo, você DEVE gerar o HASH da senha '102060' 
+-- usando o script PHP fornecido anteriormente e substituir [SEU_HASH_GERADO_AQUI].
+
+-- Exemplo de como DEVE FICAR (Substitua o valor do hash):
+-- INSERT INTO usuarios (login, senha) VALUES ('admin', '$2y$10$xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx');
+
+INSERT INTO usuarios (login, senha) VALUES 
+('admin', '[SEU_HASH_GERADO_AQUI]'); 
+
+
+-- CONFIGURAÇÃO INICIAL: INSERÇÃO DE UM PIX PARA TESTE
+INSERT INTO pix_gerado (chave_pix) VALUES 
+('chave_teste_inicial@pix.com');
+
+-- INSERÇÃO DE DADOS DE TESTE NO HISTÓRICO (Opcional, para testar o dashboard)
+-- Ajuste as datas e valores conforme necessário para testes.
+INSERT INTO historico_geracoes (chave_pix_usada, ip_geracao, valor_pix, renavam) VALUES
+('chave_teste_inicial@pix.com', '127.0.0.1', '150.50', '12345678901'),
+('chave_teste_inicial@pix.com', '192.168.1.5', '200.00', '09876543210'),
+('chave_teste_inicial@pix.com', '127.0.0.1', '50.00', '11223344556');
+
+-- FIM DO SCRIPT DE CRIAÇÃO E CONFIGURAÇÃO INICIAL

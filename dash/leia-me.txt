@@ -1,0 +1,54 @@
+-- 1. Criação do Banco de Dados (Se necessário)
+CREATE DATABASE IF NOT EXISTS sistema_pix_db;
+
+-- 2. Seleciona o Banco de Dados
+USE sistema_pix_db;
+
+-- 3. Tabela de Usuários (Para o Painel de Login)
+CREATE TABLE IF NOT EXISTS usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    login VARCHAR(100) NOT NULL UNIQUE,
+    senha VARCHAR(255) NOT NULL -- Armazenar com hash, NUNCA em texto puro!
+);
+
+-- 4. Tabela de PIX Gerado (A chave para a regra de registro único)
+CREATE TABLE IF NOT EXISTS pix_gerado (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    chave_pix VARCHAR(255) NOT NULL UNIQUE,
+    data_cadastro DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 5. Tabela de Histórico de Gerações (Para contagem dos QR Codes solicitados)
+CREATE TABLE IF NOT EXISTS historico_geracoes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    chave_pix_usada VARCHAR(255) NOT NULL, -- A chave que estava ativa na hora da geração
+    data_geracao DATETIME DEFAULT CURRENT_TIMESTAMP,
+    ip_geracao VARCHAR(45)
+);
+
+-- 6. CONFIGURAÇÃO INICIAL: INSERÇÃO DO ADMINISTRADOR
+-- A senha inicial será '102060'. Precisamos gerar o HASH dela com PHP.
+-- EXECUTE O SCRIPT ABAIXO EM UM ARQUIVO PHP TEMPORÁRIO PARA OBTER O HASH.
+
+/* *** PASSO TEMPORÁRIO PARA GERAR O HASH ***
+   Crie um arquivo PHP temporário (ex: hash_generator.php) com este conteúdo e rode-o:
+   
+   <?php
+   $senha_plana = '102060';
+   $hash = password_hash($senha_plana, PASSWORD_DEFAULT);
+   echo "O HASH para '102060' é: " . $hash;
+   // DELETAR ESTE ARQUIVO APÓS OBTER O HASH!
+   ?>
+   
+   Copie o resultado do HASH e use-o no INSERT abaixo:
+*/
+
+-- SUBSTITUA [SEU_HASH_GERADO_AQUI] PELO VALOR OBTIDO NO SCRIPT ACIMA
+INSERT INTO usuarios (login, senha) VALUES 
+('admin', '[SEU_HASH_GERADO_AQUI]'); 
+
+-- Você pode adicionar um PIX inicial para testar o dashboard imediatamente:
+INSERT INTO pix_gerado (chave_pix) VALUES 
+('chave_teste_inicial@pix.com');
+
+-- FIM DO SCRIPT DE CRIAÇÃO E CONFIGURAÇÃO INICIAL

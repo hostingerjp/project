@@ -1,0 +1,165 @@
+.logo-govrj {
+    width: 157px;
+    height: 26px;
+    -webkit-mask: url("c403534e85c289fc5523cc8885ac8a63723cc57f.svg") center/cover no-repeat;
+    mask: url("c403534e85c289fc5523cc8885ac8a63723cc57f.svg") center/cover no-repeat;
+    background: #000
+}
+
+thead {
+    background-color: #085c94;
+    color: white;
+}
+
+
+.btn-telefonia {
+    border: 1px solid rgb(108, 117, 125);
+    border-radius: 8px;
+    cursor: pointer;    
+    transition: 0.5s;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+.btn-telefonia:hover {
+    background-color: rgb(108, 117, 125);
+}
+
+.btn-telefonia i {
+   color: rgb(108, 117, 125); 
+}
+
+.btn-telefonia span {
+   color: rgba(33, 37, 41, 0.75); 
+}
+
+.btn-telefonia:hover i,
+.btn-telefonia:hover span {
+    color: white; 
+}
+
+@media (max-width: 991px) {
+    .my-tel {
+        margin-top: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+}
+
+
+.offcanvas-header {
+    background-color: #005A92
+}
+
+.menusefaz {
+    display: block;
+    overflow: hidden;
+    overflow-y: auto;
+    width: 100%;
+    z-index: 2;
+    -webkit-overflow-scrolling: touch;
+}
+
+.item {
+    text-decoration: none;
+}
+
+.lista {
+    list-style-type: none;
+    -webkit-overflow-scrolling: touch;
+    padding: 0;
+
+    .linha {
+        .item {
+            color: var(--bs-list-group-color);
+            padding: .5rem 1rem .5rem 1.5rem;
+            display: block;
+            margin-bottom: .25rem;
+            width: 100%;
+            cursor: pointer;
+
+            &:hover {
+                background-color: #eaeded;
+            }
+        }
+
+        /* seleciona os elementos com a classe panel, mas só se tiver filho com a classe control */
+        &:has(> .submenu):after {
+            content: "";
+            font-family: "Font Awesome 6 Pro";
+            -webkit-font-smoothing: antialiased;
+            font-size: .9rem;
+            font-weight: bold;
+            margin-right: 1rem;
+            float: right;
+            margin-top: -2.2rem;
+            color: var(--bs-gray-500);
+        }
+
+        &:hover:has(> .submenu):after {
+            color: #006dff;
+        }
+    }
+
+    .submenu {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 100%;
+        overflow: hidden;
+        overflow-y: auto;
+        background-color: var(--bs-body-bg);
+        min-height: 100%;
+        width: 100%;
+
+        &.opened {
+            left: 0;
+        }
+
+        >label {
+            padding: .6rem 1.5rem;
+            font-size: 1.25rem;
+            display: block;
+            font-weight: bold;
+        }
+    }
+
+    .texto {
+        cursor: pointer;
+
+        &:before {
+            content: "";
+            font-family: "Font Awesome 6 Pro";
+            -webkit-font-smoothing: antialiased;
+            font-weight: bold;
+            color: white;
+            margin-right: .8rem;
+        }
+    }
+}
+
+.texto {
+    display: block;
+    padding: .88rem 1.5rem;
+    border-bottom: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color);
+    font-weight: lighter;
+    margin-bottom: .5rem;
+    background-color: #005A92;
+    color: white;
+}
+
+.search-button {
+    display: block;
+    padding: .88rem;
+    border-bottom: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color);
+    font-weight: lighter;
+    background-color: #005A92;
+    color: white;
+}
+
+
+.bold-custom{
+    font-weight: 400;
+    margin-bottom: 8px;
+}
